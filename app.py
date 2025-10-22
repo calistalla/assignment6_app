@@ -20,17 +20,13 @@ df = load_data()
 
 st.subheader("Titanic Passenger Data Preview")
 st.dataframe(df.head(10))
-
-
-# 📈 箱线图可视化
-# ===============================
 st.subheader("Fare Distribution by Passenger Class")
 
 fig, ax = plt.subplots(1, 3, figsize=(15, 5))
 classes = [1, 2, 3]
 
 for i, pclass in enumerate(classes):
-    subset = df[df['pclass'] == pclass]  # ✅ 列名改为小写
+    subset = df[df['pclass'] == pclass]  
     ax[i].boxplot(
         subset['fare'],
         patch_artist=False,
@@ -47,13 +43,8 @@ for i, pclass in enumerate(classes):
 plt.tight_layout()
 st.pyplot(fig)
 
-
-# ===============================
-# 📎 页脚
-# ===============================
 st.markdown("---")
 st.markdown("""
 **Author:** Yifei Li  
-**Dataset:** Titanic (from Seaborn)  
-**Framework:** Streamlit + Seaborn + Matplotlib  
+**Dataset:** Titanic (from Kaggle)  
 """)
